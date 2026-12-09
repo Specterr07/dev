@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Gaegu, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import SiteNav from '@/components/SiteNav';
-import AmbientSound from '@/components/AmbientSound';
 import { SITE_URL, socialMeta } from '@/lib/seo';
 
 // Gaegu: hand-drawn display face for the name and headings.
@@ -49,7 +48,6 @@ export default function RootLayout({
     <html lang="en" className={`${gaegu.variable} ${mono.variable}`}>
       <body>
         <SiteNav />
-        <AmbientSound />
         {children}
       </body>
     </html>

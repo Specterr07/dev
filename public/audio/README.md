@@ -1,6 +1,6 @@
 # Audio
 
-Two files live here:
+One file lives here:
 
 ## `voice-note.m4a`: the voice note in the about section
 
@@ -21,26 +21,3 @@ A short spoken hello (about 10 s) that points visitors to the resumes. Played by
   B=48; s=n//B; v=[math.sqrt(sum(x*x for x in a[i*s:(i+1)*s])/s) for i in range(B)]
   m=max(v); print([round(max(0.08,x/m),2) for x in v])"
   ```
-
-## `ambience.mp3`: the optional background loop
-
-Played by `components/AmbientSound.tsx`. (For an `.ogg` fallback, switch its
-`<audio>` from `src=` to `<source>` tags.)
-
-Guidelines:
-
-- A seamless loop, roughly 30–90 s. Atmosphere, not a tune.
-- Keep it quiet and un-melodic. It plays under everything at ~18 % volume,
-  eases in over ~2.8 s when turned on, and fades out over ~0.7 s when muted
-  (tune `VOLUME` / `FADE_IN_MS` / `FADE_OUT_MS` in `components/AmbientSound.tsx`).
-- Mono or stereo, 128–192 kbps mp3 is plenty.
-
-Behaviour:
-
-- The site works with **no file here**; the speaker toggle (bottom-left)
-  won't appear until `ambience.mp3` is present.
-- Sound always starts **off**. The visitor turns it on with the toggle; the
-  choice is remembered (`localStorage`) and re-armed for the next visit's first
-  interaction (browsers block audio autoplay).
-- It drops to about 12 % of its volume while the voice note plays, then comes back.
-- Audio pauses when the tab is hidden.

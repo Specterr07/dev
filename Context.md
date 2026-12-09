@@ -79,8 +79,7 @@ Performance and accessibility:
   Round play/pause button, a 48-bar waveform measured from the actual clip
   (`PEAKS`; re-measure if the clip changes), click or drag to seek, keyboard
   accessible through a hidden range input. A "psst… press play" hint disappears
-  after the first play. While it plays it fires a `voice-note` window event and
-  `AmbientSound` lowers the ambient loop, then brings it back.
+  after the first play.
 - `> ls ./resumes`, then two tilted outline cards that straighten and fill white
   on hover:
   - **Frontend** → the Frontend Developer resume (Google Doc)

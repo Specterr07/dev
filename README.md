@@ -26,8 +26,7 @@ npm run build      # static export -> ./out  (next.config.js: output: 'export')
 
 - `app/page.tsx` — hero → about → work → footer (`#top`, `#about`, `#work`
   anchors).
-- `app/layout.tsx` — fonts (Gaegu + JetBrains Mono via `next/font`), nav,
-  ambient sound.
+- `app/layout.tsx` — fonts (Gaegu + JetBrains Mono via `next/font`) and nav.
 - `app/icon.svg` — favicon (the glasses logo).
 - `app/globals.css` — all styles; sections are commented.
 - `components/UfoHero.tsx` — the hero: canvas starfield (warp on arrival, slow
@@ -35,8 +34,7 @@ npm run build      # static export -> ./out  (next.config.js: output: 'export')
   GSAP ScrollTrigger while the text warps away. Tuning knobs at the top.
 - `components/AboutSection.tsx` — bio, voice note, and the two resume buttons
   (`RESUMES` holds the Google Docs links).
-- `components/VoiceNote.tsx` — the voice-note player (waveform, seek, ducks the
-  ambient loop while playing).
+- `components/VoiceNote.tsx` — the voice-note player (waveform, seek).
 - `components/SiteNav.tsx` — glasses logo, **Work** and **Play** links, and the
   inline-expanding Contact menu.
 - `components/WorkSection.tsx` — "Selected work" cards. `WORK` lists the case
@@ -49,7 +47,6 @@ npm run build      # static export -> ./out  (next.config.js: output: 'export')
   (`components/PlayGallery.tsx`), and a "say hi" contact line before the
   footer. Add art in `lib/play.ts` (`ART`); files go in
   `public/play/`. Until `ART` has entries the page shows a "Coming soon" card.
-- `components/AmbientSound.tsx` — opt-in ambient loop + speaker toggle.
 - `lib/seo.ts` — link previews: `socialMeta()` builds each page's Open Graph,
   Twitter card and canonical URL; `OG_IMAGE` points at `public/og.png`.
 - `app/robots.ts` → `/robots.txt`, `app/sitemap.ts` → `/sitemap.xml` (add new
@@ -59,7 +56,7 @@ npm run build      # static export -> ./out  (next.config.js: output: 'export')
 - `public/og.png` — the 1200×630 link-preview image; its source is
   `scripts/og/og-image.html`.
 - `components/SiteFooter.tsx`
-- `public/audio/` — `ambience.mp3` and `voice-note.m4a` (see its README).
+- `public/audio/` — `voice-note.m4a` (see its README).
 - `public/CNAME`, `public/.nojekyll` — GitHub Pages custom domain + config.
 
 Legacy, no longer used by the site: `public/frames/` and

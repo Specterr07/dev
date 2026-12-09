@@ -15,10 +15,6 @@ const fmt = (s: number) => {
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 };
 
-/** Tell the ambient soundtrack to duck while the voice note plays. */
-const announce = (playing: boolean) =>
-  window.dispatchEvent(new CustomEvent('voice-note', { detail: { playing } }));
-
 export default function VoiceNote({ src = '/audio/voice-note.m4a' }: { src?: string }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -47,10 +43,9 @@ export default function VoiceNote({ src = '/audio/voice-note.m4a' }: { src?: str
       setPlaying(false);
       setTime(0);
       a.currentTime = 0;
-      announce(false);
     };
-    const onPause = () => { setPlaying(false); announce(false); };
-    const onPlay = () => { setPlaying(true); setPlayed(true); announce(true); };
+    const onPause = () => setPlaying(false);
+    const onPlay = () => { setPlaying(true); setPlayed(true); };
     a.addEventListener('loadedmetadata', onMeta);
     a.addEventListener('ended', onEnd);
     a.addEventListener('pause', onPause);
@@ -61,7 +56,6 @@ export default function VoiceNote({ src = '/audio/voice-note.m4a' }: { src?: str
       a.removeEventListener('ended', onEnd);
       a.removeEventListener('pause', onPause);
       a.removeEventListener('play', onPlay);
-      announce(false);
     };
   }, []);
 

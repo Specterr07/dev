@@ -4,6 +4,12 @@ What changed on vpcodes.in, newest first.
 
 ## 2026-12-09
 
+### Removed the ambient sound
+- Removed the background ambience loop and its speaker toggle (bottom left):
+  `components/AmbientSound.tsx`, `public/audio/ambience.mp3` and the
+  `.sound-toggle` styles. The voice note stays; it no longer fires the
+  `voice-note` event that used to lower the loop.
+
 ### Fixes
 - Work cards sit side by side again when there's room. They were a fixed
   380px each, and two of them plus the gap (792px) never fit in the section's
