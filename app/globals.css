@@ -218,6 +218,14 @@ html {
   outline: none;
 }
 
+/* the page you're on (Play) — white, underlined like "software engineer" */
+.nav__link--active {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
 /* Tablet / phone: roomier tap targets. */
 @media (max-width: 768px) {
   .nav {

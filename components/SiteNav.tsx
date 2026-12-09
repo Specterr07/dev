@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const LINKS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vivek-patel-v7/' },
@@ -20,6 +22,7 @@ export default function SiteNav() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const contactRef = useRef<HTMLDivElement>(null);
+  const onPlay = usePathname() === '/play';
 
   useEffect(() => {
     const onScroll = () => {
@@ -93,6 +96,14 @@ export default function SiteNav() {
         <a href="/#work" className="nav__link" onClick={toWork}>
           Work
         </a>
+
+        <Link
+          href="/play"
+          className={`nav__link${onPlay ? ' nav__link--active' : ''}`}
+          aria-current={onPlay ? 'page' : undefined}
+        >
+          Play
+        </Link>
 
         <div
           ref={contactRef}

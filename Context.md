@@ -105,12 +105,27 @@ Performance and accessibility:
   `app/work/case-study.css` (`cs-*` classes); images are in
   `public/work/<slug>/`.
 
+## Play (/play)
+
+- An art wall: `app/play/page.tsx` (hero: `> ls ./play`, **Play**, one line
+  in Gaegu) and `components/PlayGallery.tsx` (filters, masonry grid,
+  lightbox). Styles in `app/play/play.css` (`play-*` classes).
+- Art lives in `ART` in `lib/play.ts`: src, title, medium, year, kind
+  (`sketch` | `digital` | `motion`), real width/height and alt text. Files go
+  in `public/play/`. Filters appear only when two or more kinds are used.
+- Empty `ART` shows a dashed "Coming soon" card instead of the grid.
+- A "say hi" section closes the page (`> echo "like something?"`, one Gaegu
+  line, then LinkedIn / GitHub / Mail, the same links as the nav's Contact
+  menu; `LINKS` in `app/play/page.tsx`), then the usual footer.
+- First piece: **5 Friends** (`public/play/5-friends.webp`), a digital doodle.
+
 ## Nav and branding
 - The logo is an outline of Vivek's glasses (traces itself in on load, with a
   lens glare every few seconds). The same drawing is the favicon
   (`app/icon.svg`).
-- Right side of the bar: **Work**, then **Contact** (both in the `.nav__links`
-  wrapper).
+- Right side of the bar: **Work**, **Play**, then **Contact** (all in the
+  `.nav__links` wrapper). Play is a real link to `/play`; on that page it gets
+  `.nav__link--active` (white, underlined).
 - **Work** (`.nav__link`) matches the Contact button's type. On the home page
   it smooth-scrolls to `#work`, stopping 80px above it so the fixed 64px nav
   doesn't cover the heading. On a case study page it is a plain link to

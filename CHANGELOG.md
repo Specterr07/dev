@@ -2,6 +2,27 @@
 
 What changed on vpcodes.in, newest first.
 
+## 2026-12-09
+
+### Play page
+- Added `/play`, an art wall for drawings, renders and experiments
+  (`app/play/page.tsx`, `app/play/play.css`, `components/PlayGallery.tsx`).
+  - Masonry grid (3 columns, 2 on tablets, 1 on phones) of tilted outline
+    tiles that straighten and fill white on hover, like the resume and work
+    cards. Each tile shows the title and medium · year.
+  - Click a piece to open it in a lightbox (native `<dialog>`: Escape, the ✕
+    button or a click outside closes it).
+  - `--all --sketches --digital --motion` filter buttons, shown only once
+    there are two or more kinds of art.
+  - Art is listed in `lib/play.ts` (`ART`), files in `public/play/`. With no
+    entries, the page shows a dashed "Coming soon" card.
+  - First piece: **5 Friends**, a digital doodle.
+- A "say hi" section closes the page (`> echo "like something?"`, one
+  Gaegu line, LinkedIn / GitHub / Mail links), above the usual footer.
+- Nav: added a **Play** link between Work and Contact; it's white and
+  underlined on `/play`.
+- Added `/play` to the sitemap.
+
 ## 2026-10-18
 
 ### Planet and asteroids in the hero

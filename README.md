@@ -5,7 +5,8 @@ deployed to GitHub Pages at [vpcodes.in](https://vpcodes.in).
 
 Black-and-white space theme: a warp starfield hero with a hand-drawn intro,
 an about section with a playable voice note and two resume links, then a
-**Work** section linking to case study pages. Works in portrait and landscape,
+**Work** section linking to case study pages. A separate **Play** page (`/play`)
+shows art and experiments. Works in portrait and landscape,
 phone and desktop. See `CHANGELOG.md` for what changed and when.
 
 ## Develop
@@ -36,13 +37,18 @@ npm run build      # static export -> ./out  (next.config.js: output: 'export')
   (`RESUMES` holds the Google Docs links).
 - `components/VoiceNote.tsx` — the voice-note player (waveform, seek, ducks the
   ambient loop while playing).
-- `components/SiteNav.tsx` — glasses logo, a **Work** link, and the
+- `components/SiteNav.tsx` — glasses logo, **Work** and **Play** links, and the
   inline-expanding Contact menu.
 - `components/WorkSection.tsx` — "Selected work" cards. `WORK` lists the case
   studies; add an entry once its page exists.
 - `app/work/<slug>/page.tsx` — one case study page each (`mr-plastic-repair`,
   `deccan-produce`), sharing `app/work/case-study.css`. Each loads its own
   client fonts. Screenshots live in `public/work/<slug>/`.
+- `app/play/page.tsx` + `app/play/play.css` — the **Play** art wall
+  (`/play`): masonry grid of tilted outline tiles, filters, lightbox
+  (`components/PlayGallery.tsx`), and a "say hi" contact line before the
+  footer. Add art in `lib/play.ts` (`ART`); files go in
+  `public/play/`. Until `ART` has entries the page shows a "Coming soon" card.
 - `components/AmbientSound.tsx` — opt-in ambient loop + speaker toggle.
 - `lib/seo.ts` — link previews: `socialMeta()` builds each page's Open Graph,
   Twitter card and canonical URL; `OG_IMAGE` points at `public/og.png`.
