@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Anton } from 'next/font/google';
 import SiteFooter from '@/components/SiteFooter';
 import { socialMeta } from '@/lib/seo';
+import { getWork, liveDomain } from '@/lib/work';
 import '../case-study.css';
 
 // Anton is Mr. Plastic Repair's headline face; only this page loads it (type sample in Design).
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
 };
 
 const IMG = '/work/mr-plastic-repair';
+const WORK = getWork('mr-plastic-repair');
+const DOMAIN = liveDomain(WORK.live);
 
 const INSIGHTS = [
   { title: 'Phone first', body: 'Most visitors arrive on a phone, right after the damage.' },
@@ -74,9 +77,26 @@ export default function MrPlasticRepairCaseStudy() {
           <li>oct 2026</li>
         </ul>
 
+        <a className="cs-live" href={WORK.live} target="_blank" rel="noopener noreferrer">
+          <span className="cs-live__dot" aria-hidden="true" />
+          <span className="cs-live__label">visit <span className="cs-live__the">the </span>live site</span>
+          <span className="cs-live__domain">{DOMAIN}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7H17V15" />
+          </svg>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+
         <div className="cs-devices">
           <div className="cs-laptop">
             <div className="cs-laptop__screen">
+              <div className="cs-browser">
+                <span className="cs-browser__dots" aria-hidden="true"><i /><i /><i /></span>
+                <a className="cs-browser__url" href={WORK.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${DOMAIN} in a new tab`}>
+                  <span className="cs-browser__host"><span className="cs-browser__scheme">https://www.</span>{DOMAIN}</span>
+                  <span className="cs-browser__open" aria-hidden="true">open ↗</span>
+                </a>
+              </div>
               <img src={`${IMG}/hero-desktop.webp`} width={1600} height={1000} alt="Mr. Plastic Repair homepage on desktop: giant wordmark over a blue ribbon with a Send a photo for a quote button" />
             </div>
             <div className="cs-laptop__base" />
@@ -241,13 +261,24 @@ export default function MrPlasticRepairCaseStudy() {
             <p className="cs-stat__note">every account is James&apos;s, so handover is just removing my access</p>
           </div>
         </div>
-        <p className="cs-status">Status: working demo, going live once James is ready to launch.</p>
+        <p className="cs-status">
+          Status: live at{' '}
+          <a href={WORK.live} target="_blank" rel="noopener noreferrer">{DOMAIN}</a>.
+        </p>
       </section>
 
       {/* Next */}
       <section className="cs-section cs-next">
         <p className="cs-kicker">Keep exploring</p>
         <div className="resumes">
+          <a className="resume" href={WORK.live} target="_blank" rel="noopener noreferrer">
+            <span className="resume__tag"><span className="live-dot" aria-hidden="true" /> see it live</span>
+            <span className="resume__name">Try the site</span>
+            <span className="resume__meta">{DOMAIN}</span>
+            <svg className="resume__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7H17V15" />
+            </svg>
+          </a>
           <Link className="resume" href="/work/deccan-produce">
             <span className="resume__tag">next project</span>
             <span className="resume__name">Deccan Produce</span>

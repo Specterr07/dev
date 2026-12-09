@@ -4,6 +4,21 @@ What changed on vpcodes.in, newest first.
 
 ## 2026-12-09
 
+### Live links for the case studies
+- Case studies now live in `lib/work.ts` (`WORK`), with each site's `live` URL
+  and a `status` badge ("live" for Mr. Plastic Repair, "live preview" for
+  Deccan Produce). The home cards and both case study pages read from it.
+- Work cards: a "● live" badge next to "case study", and a footer row with
+  "read case study →" and a "visit live ↗" pill that opens the site in a new
+  tab. The card is now a `<div>` with the name's link stretched over it, so
+  the pill can be its own link. Hovering the pill fills only the pill and
+  shows the domain.
+- Case study pages: a "visit the live site" button under the hero chips
+  (smaller on phones), a clickable browser bar with the real URL on the
+  laptop screenshot, and a "see it live" card first under "Keep exploring".
+- Mr. Plastic Repair's status line now says it's live at
+  mrplasticrepair.com (was "working demo"). `llms.txt` updated to match.
+
 ### Play page
 - Added `/play`, an art wall for drawings, renders and experiments
   (`app/play/page.tsx`, `app/play/play.css`, `components/PlayGallery.tsx`).

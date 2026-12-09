@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Barlow_Condensed, Fraunces } from 'next/font/google';
 import SiteFooter from '@/components/SiteFooter';
 import { socialMeta } from '@/lib/seo';
+import { getWork, liveDomain } from '@/lib/work';
 import '../case-study.css';
 
 // Deccan Produce's own faces: Fraunces for statements, Barlow Condensed for signs.
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
 };
 
 const IMG = '/work/deccan-produce';
+const WORK = getWork('deccan-produce');
+const DOMAIN = liveDomain(WORK.live);
 
 const INSIGHTS = [
   { title: 'Buyers check details', body: 'Range, specs, seasons, certificates and packing. Then they ask for prices.' },
@@ -76,9 +79,26 @@ export default function DeccanProduceCaseStudy() {
           <li>oct 2026</li>
         </ul>
 
+        <a className="cs-live" href={WORK.live} target="_blank" rel="noopener noreferrer">
+          <span className="cs-live__dot" aria-hidden="true" />
+          <span className="cs-live__label">visit <span className="cs-live__the">the </span>live preview</span>
+          <span className="cs-live__domain">{DOMAIN}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7H17V15" />
+          </svg>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+
         <div className="cs-devices">
           <div className="cs-laptop">
             <div className="cs-laptop__screen">
+              <div className="cs-browser">
+                <span className="cs-browser__dots" aria-hidden="true"><i /><i /><i /></span>
+                <a className="cs-browser__url" href={WORK.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${DOMAIN} in a new tab`}>
+                  <span className="cs-browser__host"><span className="cs-browser__scheme">https://</span>{DOMAIN}</span>
+                  <span className="cs-browser__open" aria-hidden="true">open ↗</span>
+                </a>
+              </div>
               <img src={`${IMG}/hero-desktop.webp`} width={1600} height={1000} alt="Deccan Produce home page on desktop: the title with a painted grape vine over a blue sky, and a farm field with plot signs below" />
             </div>
             <div className="cs-laptop__base" />
@@ -229,6 +249,14 @@ export default function DeccanProduceCaseStudy() {
       <section className="cs-section cs-next">
         <p className="cs-kicker">Keep exploring</p>
         <div className="resumes">
+          <a className="resume" href={WORK.live} target="_blank" rel="noopener noreferrer">
+            <span className="resume__tag"><span className="live-dot" aria-hidden="true" /> see it live</span>
+            <span className="resume__name">Try the preview</span>
+            <span className="resume__meta">{DOMAIN}</span>
+            <svg className="resume__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7H17V15" />
+            </svg>
+          </a>
           <Link className="resume" href="/work/mr-plastic-repair">
             <span className="resume__tag">next project</span>
             <span className="resume__name">Mr. Plastic Repair</span>

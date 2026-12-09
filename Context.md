@@ -90,15 +90,25 @@ Performance and accessibility:
 
 ## Work and case studies
 
-- `WORK` in `WorkSection.tsx` lists the case studies (slug, name, one-line
-  meta, cover image). Add an entry only once `app/work/<slug>/page.tsx` exists.
+- `WORK` in `lib/work.ts` lists the case studies (slug, name, one-line
+  meta, cover image, `live` URL and `status` badge text). Both the home cards
+  and the case study pages read it. Add an entry only once
+  `app/work/<slug>/page.tsx` exists.
 - Cards reuse the resume-card look (tilt, straighten and fill white on hover)
-  with a screenshot on top.
+  with a screenshot on top. Each card is a `<div>`: the project name is a
+  link to the case study stretched over the whole card (`::after`), and a
+  "visit live" pill (`.work-card__visit`, new tab) sits above it. Hovering
+  the pill fills only the pill and swaps its text for the domain. Links
+  can't be nested, which is why the card itself isn't a `<Link>`.
+- Live links on case study pages: a filled "visit the live site" button under
+  the hero chips (`.cs-live`; smaller, no domain, on phones), a browser bar
+  with the real URL on the laptop screen (`.cs-browser`), and a "see it live"
+  card first under "Keep exploring".
 - Case studies so far:
   - **Mr. Plastic Repair** (`/work/mr-plastic-repair`): phone-first site for a
-    Toronto bumper welding shop. Loads Anton on this page only.
+    Toronto bumper welding shop. Live at mrplasticrepair.com. Loads Anton on this page only.
   - **Deccan Produce** (`/work/deccan-produce`): mobile-first site for an
-    Indian fruit exporter. Loads Fraunces and Barlow Condensed on this page
+    Indian fruit exporter. Live preview on Vercel. Loads Fraunces and Barlow Condensed on this page
     only.
 - Each page runs: brief, research, design, build, final screens, then a "Keep
   exploring" link to the other case study. Shared styles are in

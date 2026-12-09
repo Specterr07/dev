@@ -725,36 +725,121 @@ html {
   align-items: flex-start;
   gap: 4px;
   width: min(380px, 100%);
-  padding: 14px 56px 22px 14px;
+  padding: 14px 14px 16px;
   border: 1.5px solid #fff;
   border-radius: 20px;
   color: #fff;
   text-align: left;
-  text-decoration: none;
   transform: rotate(-1.6deg);
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s ease, color 0.2s ease;
 }
+.work-card:nth-child(2) { transform: rotate(1.6deg); }
 .work-card__shot {
   display: block;
-  width: calc(100% + 42px);
+  width: 100%;
   margin-bottom: 12px;
   overflow: hidden;
   border-radius: 10px;
 }
 .work-card__shot img { display: block; width: 100%; height: auto; }
-.work-card .resume__tag,
+.work-card__tags,
 .work-card .resume__meta,
 .work-card__name { padding-left: 10px; }
+.work-card__tags { display: flex; align-items: center; gap: 10px; }
+.work-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+.live-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+}
 .work-card__name {
   font-family: var(--font-gaegu), cursive;
   font-weight: 700;
   font-size: 2.3rem;
   line-height: 1;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
 }
-.work-card .resume__arrow { top: auto; bottom: 22px; }
-a.work-card:hover,
-a.work-card:focus-visible { transform: rotate(0deg) translateY(-4px); background: #fff; color: #000; outline: none; }
-a.work-card:hover .resume__arrow { transform: translate(3px, -3px); }
+/* The name's link covers the whole card, so a click anywhere opens the case study. */
+.work-card__name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 20px;
+}
+.work-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 0 0 10px;
+  border-top: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+}
+.work-card__read { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; letter-spacing: 0.04em; }
+.work-card__read svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+/* The live pill sits above the stretched link. */
+.work-card__visit {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+.work-card__visit svg { width: 16px; height: 16px; }
+.work-card__visit-domain { display: none; }
+
+/* Hover or focus the card (not the pill): straighten and fill white, as before. */
+.work-card:hover:not(:has(.work-card__visit:hover)),
+.work-card:has(.work-card__name:focus-visible) {
+  transform: rotate(0deg) translateY(-4px);
+  background: #fff;
+  color: #000;
+}
+.work-card:has(.work-card__name:focus-visible) { outline: 1px dashed rgba(255, 255, 255, 0.7); outline-offset: 5px; }
+.work-card:hover:not(:has(.work-card__visit:hover)) .work-card__read svg { transform: translateX(3px); }
+
+/* Hover or focus the pill: only the pill fills, and it shows where it goes. */
+.work-card__visit:hover,
+.work-card__visit:focus-visible {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  transform: translateY(-2px);
+  outline: none;
+}
+.work-card__visit:focus-visible { box-shadow: 0 0 0 3px #000, 0 0 0 4.5px #fff; }
+.work-card__visit:hover .work-card__visit-label,
+.work-card__visit:focus-visible .work-card__visit-label { display: none; }
+.work-card__visit:hover .work-card__visit-domain,
+.work-card__visit:focus-visible .work-card__visit-domain { display: inline; }
+.work-card:has(.work-card__visit:hover) .work-card__read { opacity: 0.6; }
+
 .work-card--soon {
   align-self: center;
   width: min(300px, 100%);
@@ -764,14 +849,20 @@ a.work-card:hover .resume__arrow { transform: translate(3px, -3px); }
   color: rgba(255, 255, 255, 0.75);
   transform: rotate(1.6deg);
 }
-.work-card--soon .resume__tag,
-.work-card--soon .resume__meta,
-.work-card--soon .work-card__name { padding-left: 0; }
 
 @media (max-width: 600px) {
   .work-card,
   .work-card--soon { width: 100%; }
+  .work-card,
+  .work-card:nth-child(2) { transform: rotate(-1.2deg); }
+}
+@media (hover: none) {
+  /* No hover on touch screens: the pill keeps saying "visit live". */
+  .work-card__visit:hover .work-card__visit-label { display: inline; }
+  .work-card__visit:hover .work-card__visit-domain { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .work-card { transition: none; }
+  .work-card,
+  .work-card__visit,
+  .work-card__read svg { transition: none; }
 }
