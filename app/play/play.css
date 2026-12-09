@@ -77,7 +77,21 @@
   column-count: 3;
   column-gap: 28px;
 }
-.play-tile { break-inside: avoid; margin-bottom: 28px; padding-top: 4px; }
+/* Tiles must never be split between columns. break-inside alone isn't
+   enough: at zoom levels above 100% column heights land on fractional pixels
+   and browsers (Safari especially) slice the tile at a column edge, cutting
+   off its lower half. An inline-block can't be fragmented, so it always moves
+   to a column whole. The vertical padding keeps the tilted corners and the
+   4px hover lift inside the column box, which WebKit clips to. */
+.play-tile {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: 12px; /* + 20px padding = the old 32px between tiles */
+  padding: 10px 0;
+}
 
 .play-tile__btn {
   display: block;
@@ -195,7 +209,7 @@
 
 @media (max-width: 900px) {
   .play-grid { column-count: 2; column-gap: 20px; }
-  .play-tile { margin-bottom: 20px; }
+  .play-tile { margin-bottom: 4px; }
 }
 @media (max-width: 600px) {
   .play-hero { padding-top: 6rem; }

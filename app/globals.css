@@ -724,7 +724,12 @@ html {
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  width: min(380px, 100%);
+  /* Grow from 320px up to 380px, so two fit side by side inside .work's
+     784px content box (a fixed 380px each + the gap needed 792px and always
+     wrapped). They stack only when two 320px cards don't fit. */
+  flex: 1 1 320px;
+  max-width: 380px;
+  min-width: 0;
   padding: 14px 14px 16px;
   border: 1.5px solid #fff;
   border-radius: 20px;
@@ -852,7 +857,7 @@ html {
 
 @media (max-width: 600px) {
   .work-card,
-  .work-card--soon { width: 100%; }
+  .work-card--soon { width: 100%; max-width: none; }
   .work-card,
   .work-card:nth-child(2) { transform: rotate(-1.2deg); }
 }

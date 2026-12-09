@@ -4,6 +4,16 @@ What changed on vpcodes.in, newest first.
 
 ## 2026-12-09
 
+### Fixes
+- Work cards sit side by side again when there's room. They were a fixed
+  380px each, and two of them plus the gap (792px) never fit in the section's
+  784px content box, so they always stacked. They now grow from 320px to
+  380px and stack only when two don't fit, like the resume cards.
+- Play: art tiles no longer get their lower half cut off when the page is
+  zoomed past 100%. Each tile is now an inline-block, which a CSS column can't
+  split, with a little vertical padding so the tilt and hover lift aren't
+  clipped by the column.
+
 ### Live links for the case studies
 - Case studies now live in `lib/work.ts` (`WORK`), with each site's `live` URL
   and a `status` badge ("live" for Mr. Plastic Repair, "live preview" for
